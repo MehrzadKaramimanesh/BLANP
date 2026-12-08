@@ -1,0 +1,39 @@
+# BLANP-Exact (exact single-layer gradient) — CIFAR-10 CNN
+# Reproduces the BLANP-Exact row of Table 1 (CIFAR-10, 3-Block CNN + FC).
+# Note: Exact uses a wider backbone and affine BN, as in the paper.
+
+arch: cnn
+estimator: exact
+dataset: cifar10
+
+num_epochs: 500
+batch_size: 128
+num_workers: 2
+
+# --- architecture ---
+conv_channels: [64, 128, 256]
+pool_after: [true, true, true]
+conv_kernel: 3
+conv_padding: 1
+cls_pool_p: 4
+fc_dim: 1024
+affine_bn: true           # Exact re-enables the learnable BN affine
+bn_momentum: 0.1
+bn_eps: 1.0e-5
+
+ema_beta: 0.99            # critics still use a stationary EMA target
+
+optim:
+  lr_backbone: 0.01
+  lr_fc: 0.01
+  lr_head: 0.01
+  lr_cls: 0.005
+  wd_backbone: 1.0e-4
+  wd_fc: 1.0e-4
+  wd_head: 1.0e-4
+  head_max_norm: 10.0
+
+lr_decay_epochs: [150, 250, 350]
+lr_decay_factor: 0.7
+save_every: 20
+save_path: blanp_cifar10_exact.pth

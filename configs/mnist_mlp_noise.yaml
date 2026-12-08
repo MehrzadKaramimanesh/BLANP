@@ -1,0 +1,38 @@
+# BLANP (noise) — MLP backbone. Default dataset is Fashion-MNIST; switch to
+# MNIST with:  python train.py --config configs/mnist_mlp_noise.yaml --dataset mnist
+
+arch: mlp
+estimator: noise
+dataset: fashion_mnist
+
+num_epochs: 350
+batch_size: 128
+num_workers: 4
+augment: false
+
+# --- architecture ---
+hidden_sizes: [512, 512, 512]
+
+# --- estimator ---
+K: 16
+s_clip: 10.0
+eps: 1.0e-8
+ema_beta: 0.99
+
+noise:
+  sigma_backbone: 0.05
+  sigma_cls: 0.10
+  sigma_head: 0.10
+
+optim:
+  lr_backbone: 0.10
+  lr_head: 0.10
+  lr_cls: 0.05
+  wd_backbone: 0.0
+  wd_head: 0.0
+  head_max_norm: 10.0
+
+lr_decay_epochs: [150, 250]
+lr_decay_factor: 0.7
+save_every: 20
+save_path: blanp_mlp_noise.pth

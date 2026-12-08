@@ -1,0 +1,50 @@
+# BLANP (noise / antithetic node perturbation) — CIFAR-10 CNN
+# Reproduces the BLANP row of Table 1 (CIFAR-10, 3-Block CNN + FC).
+
+arch: cnn
+estimator: noise
+dataset: cifar10
+
+num_epochs: 500
+batch_size: 128
+num_workers: 4
+
+# --- architecture ---
+conv_channels: [64, 64, 128]
+pool_after: [true, true, true]
+conv_kernel: 3
+conv_padding: 1
+cls_pool_p: 4
+fc_dim: 1024
+affine_bn: false          # affine-free BN (BLANP default; a learnable affine lets
+                          # the layer cancel the injected noise — see the ablation)
+bn_momentum: 0.1
+bn_eps: 1.0e-5
+
+# --- estimator ---
+K: 16                     # antithetic perturbations per update
+s_clip: 10.0
+eps: 1.0e-8
+ema_beta: 0.99
+
+noise:
+  sigma_backbone: 0.02
+  sigma_cls: 0.02
+  sigma_fc: 0.02
+  sigma_head: 0.10
+
+optim:
+  lr_backbone: 0.05
+  lr_fc: 0.05
+  lr_head: 0.025
+  lr_cls: 0.025
+  wd_backbone: 1.0e-4
+  wd_fc: 1.0e-4
+  wd_head: 1.0e-4
+  head_max_norm: 10.0
+
+# --- schedule ---
+lr_decay_epochs: [200, 300, 400]
+lr_decay_factor: 0.7
+save_every: 20
+save_path: blanp_cifar10_noise.pth
