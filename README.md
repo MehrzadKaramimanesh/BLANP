@@ -95,11 +95,26 @@ train.py          entry point: reads a config, builds everything, trains
 configs/          ready-to-run configs reproducing the paper's main rows
 ```
 
+## Results
+
+Test accuracy (%), reproduced by the provided configs:
+
+| Dataset | Architecture | BLANP | BLANP-Exact | BP |
+|---------|--------------|:-----:|:-----------:|:--:|
+| MNIST | 3-Layer MLP (512) | 98.76 | 98.92 | 98.83 |
+| Fashion-MNIST | 3-Layer MLP (512) | 88.69 | 91.11 | 90.18 |
+| Fashion-MNIST | 2-Block CNN + FC | 89.45 | 91.42 | 89.43 |
+| CIFAR-10 | 3-Block CNN + FC | 68.74 | 85.91 | 89.81 |
+
+Activation memory stays flat with depth: on ResNet-101 BLANP uses up to
+**8.7× less** peak activation memory than backpropagation.
+
 ## Citation
 
 ```bibtex
 @inproceedings{karamimanesh2026blanp,
-  title     = {{BLANP}: Memory-Efficient Backpropagation-Free Local Training via Antithetic Node Perturbation},
+  title     = {{BLANP}: Memory-Efficient Backpropagation-Free Local Training
+               via Antithetic Node Perturbation},
   author    = {Karamimanesh, Mehrzad and van Gerven, Marcel and Shahsavari, Mahyar},
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
   year      = {2026}
